@@ -56,3 +56,12 @@ Each chapter consists of a lesson and a set of exercises.
   - Chaining Prompts
   - Tool Use
   - Search & Retrieval
+## Running the tests
+
+The tutorial's Python modules and the exercise grading functions embedded in the
+notebooks are covered by a pytest suite. The tests make no API calls.
+
+```
+pip install -r requirements-dev.txt
+pytest
+```
