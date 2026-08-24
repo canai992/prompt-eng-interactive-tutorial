@@ -22,6 +22,16 @@ Note: This tutorial uses our smallest, fastest, and cheapest model, Claude 3 Hai
 
 When you are ready to begin, go to `01_Basic Prompt Structure` to proceed.
 
+## Shared utilities
+
+Code shared by every version of the tutorial lives in the `tutorial_utils` package:
+
+- `ClaudeClient` - creates the client for whichever backend you are using (the Anthropic API, Bedrock via the Anthropic SDK, or Bedrock via `boto3`) and exposes a single `get_completion(prompt, system_prompt="", prefill="", ...)` that accepts a prompt string or a list of messages.
+- `print_exercise_result(response, is_correct, prompt=None, prefill=None)` - prints an exercise's prompt, Claude's response and the grade.
+- `hints` - the exercise hints.
+
+Each tutorial folder re-exports the package as `utils`, so notebooks import from it with `from utils import ClaudeClient, hints, print_exercise_result`.
+
 ## Table of Contents
 
 Each chapter consists of a lesson and a set of exercises.
